@@ -158,9 +158,6 @@ export function SubjectLockSequence() {
                 <p className="text-ink-dim">
                   CLASSIFICATION <span className="text-accent-blue">RELEVANT</span>
                 </p>
-                <p className="text-ink-dim">
-                  STATUS <span className="text-accent-green">OPEN TO WORK</span>
-                </p>
               </m.div>
             </div>
           </div>

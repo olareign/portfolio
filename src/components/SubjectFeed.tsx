@@ -74,10 +74,6 @@ export function SubjectFeed() {
           <span className="text-ink-dim">FACIAL MATCH</span>
           <span className="tabular-nums text-accent-blue">{match}%</span>
         </div>
-        <div className="readout-row">
-          <span className="text-ink-dim">STATUS</span>
-          <span className="text-accent-green">OPEN TO WORK</span>
-        </div>
       </figcaption>
     </figure>
   );

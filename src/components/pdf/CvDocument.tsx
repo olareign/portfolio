@@ -63,7 +63,7 @@ export function CvDocument({ data }: { data: CvData }) {
           {data.location} · {data.email} · {data.phone}
         </Text>
         <Text style={styles.contactRow}>
-          {data.linkedin} · {data.github} · {data.availability}
+          {data.linkedin} · {data.github}
         </Text>
 
         <Text style={styles.sectionHeading}>Professional Summary</Text>

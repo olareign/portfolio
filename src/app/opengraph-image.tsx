@@ -15,7 +15,6 @@ const INK = "#bcc5d6";
 const INK_DIM = "#7a869c";
 const AMBER = "#f5b82e";
 const BLUE = "#4aa8ff";
-const GREEN = "#3ddc97";
 
 function toDataUri(data: string) {
   return `data:image/png;base64,${data}`;
@@ -70,7 +69,7 @@ export default async function Image() {
             <span style={{ color: "#ffffff", fontSize: 66, fontWeight: 700, lineHeight: 1.05 }}>{profile.name}</span>
             <span style={{ color: INK, fontSize: 27, marginTop: 22 }}>{profile.positioning}</span>
             <span style={{ color: INK_DIM, fontSize: 22, marginTop: 12 }}>
-              {projects.length} projects on file · <span style={{ color: GREEN, marginLeft: 10 }}>open to work</span>
+              {projects.length} projects on file
             </span>
           </div>
 

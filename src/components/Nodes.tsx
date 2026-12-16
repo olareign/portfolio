@@ -38,9 +38,10 @@ export function Nodes({ num }: { num: number }) {
   const [openProject, setOpenProject] = useState<Project | null>(null);
   const filter = FILTERS.find((f) => f.id === filterId) ?? FILTERS[0];
   const visible = projects.filter(filter.matches);
-  // Owned-end-to-end projects lead in their own wider row.
-  const featured = visible.filter((p) => p.tag === "PRIMARY");
-  const rest = visible.filter((p) => p.tag !== "PRIMARY");
+  // Primary (owned) and lead projects sit in their own wider row.
+  const isFeatured = (p: Project) => p.tag === "PRIMARY" || p.tag === "LEAD";
+  const featured = visible.filter(isFeatured);
+  const rest = visible.filter((p) => !isFeatured(p));
 
   useEffect(() => {
     function onFilterRequest(event: Event) {
@@ -57,8 +58,9 @@ export function Nodes({ num }: { num: number }) {
         ANALYZED ENTITIES
       </h2>
       <p className="mt-3 max-w-xl font-prose text-sm text-ink">
-        Projects flagged and processed. The primary entities are owned end-to-end; everything else
-        is contributor work, tagged by employer. Open any file for the full record.
+        Projects flagged and processed. Primary entities are owned end-to-end; lead entities were
+        built and led for an employer; everything else is contributor work, tagged by employer.
+        Open any file for the full record.
       </p>
 
       <dl className="mt-8 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">

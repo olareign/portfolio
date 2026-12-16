@@ -7,7 +7,6 @@ export const profile = {
   subjectId: "SUBJ-0x88",
   positioning: "Self-taught software engineer · 4+ yrs · backend-leaning fullstack",
   location: "Ilorin, Kwara State, Nigeria",
-  availability: "Open to remote & contract roles",
   cvUrl: "/cv.pdf",
   /** Dosinex — the CV builder the "personalize for a role" CTA sends visitors to. */
   cvBuilderUrl: "https://dosinex.com",
@@ -40,7 +39,7 @@ export const timeline: TimelineEntry[] = [
     org: "Tobams Group",
     role: "Development Team Lead",
     startYear: 2023,
-    endYear: 2026,
+    endYear: "present",
     location: "UK · remote",
     summary:
       "Led a team of 10+ across a three-repo product spanning two domains on a shared API. Shipped and reviewed Nexus, RLK, RLM, and Rareeat.",
@@ -54,13 +53,14 @@ export const timeline: TimelineEntry[] = [
     endYear: "present",
     location: "Remote",
     summary:
-      "Owns SafePick end-to-end and builds across the product and client portfolio — SCIMS, D-SCIMS, Rakuxon, Àjọ, AI Staff, and more — while mentoring 20+ learners through backend and fullstack fundamentals.",
+      "Leads development of SafePick and builds across the product and client portfolio — SCIMS, D-SCIMS, Rakuxon, Àjọ, AI Staff, and more — while mentoring 20+ learners through backend and fullstack fundamentals.",
   },
 ];
 
 export const timelineRange = { start: 2022, end: 2026 } as const;
 
-export type ProjectTag = "PRIMARY" | "CONTRIBUTOR";
+/** PRIMARY: his own product, owned end-to-end. LEAD: built and led for an employer. */
+export type ProjectTag = "PRIMARY" | "LEAD" | "CONTRIBUTOR";
 
 export interface Project {
   id: string;
@@ -88,10 +88,10 @@ export const projects: Project[] = [
   {
     id: "safepick",
     name: "SafePick",
-    tag: "PRIMARY",
-    role: "Owner — architecture, backend and frontend",
+    tag: "LEAD",
+    role: "Lead developer for Pacifylabs — architecture, backend and frontend",
     highlights: [
-      "Designed and built end to end, closing a real safety gap in how schools release children.",
+      "Designed and built for Pacifylabs, closing a real safety gap in how schools release children.",
       "Lets schools and parents verify who is authorized to collect a child before release.",
     ],
     employer: "Pacifylabs",
@@ -100,7 +100,7 @@ export const projects: Project[] = [
     stack: ["NestJS", "PostgreSQL", "Next.js", "Redis"],
     status: "LIVE",
     description:
-      "Owned end-to-end: a platform that verifies and authorizes who is allowed to pick up a child, reducing unauthorized-release risk for schools and guardians.",
+      "Built and led for Pacifylabs: a platform that verifies and authorizes who is allowed to pick up a child, reducing unauthorized-release risk for schools and guardians.",
   },
   {
     id: "dosinex",
@@ -374,8 +374,8 @@ export const certifications: Certification[] = [
 export const bio = {
   paragraphs: [
     "Olareign studied Chemistry at university — then taught himself software engineering from scratch and has spent the 4+ years since building and shipping backend-leaning fullstack products in production.",
-    "From 2023 to 2026 he led a development team of 10+ at Tobams Group (UK, remote), shipping across the Nexus, RLK, RLM, and Rareeat platforms — three repos, two domains, one shared API.",
-    "He's been a software engineer and tutor at Pacifylabs since 2022, where he owns SafePick end-to-end and builds across the company's products and client work: SCIMS and D-SCIMS, EduMimi, KudiPay, Àjọ, AI Staff, the Rakuxon family (Care, Path, and City), and client sites for TrustBridge and Ablin — all while mentoring 20+ learners through JavaScript and web development.",
+    "Since 2023 he has led a development team of 10+ at Tobams Group (UK, remote), shipping across the Nexus, RLK, RLM, and Rareeat platforms — three repos, two domains, one shared API.",
+    "He's been a software engineer and tutor at Pacifylabs since 2022, where he leads development of SafePick and builds across the company's products and client work: SCIMS and D-SCIMS, EduMimi, KudiPay, Àjọ, AI Staff, the Rakuxon family (Care, Path, and City), and client sites for TrustBridge and Ablin — all while mentoring 20+ learners through JavaScript and web development.",
     "The self-taught path shows up in how he works: strong on fundamentals, comfortable reading unfamiliar codebases, and expanding deliberately into Go, Python, and AI engineering rather than staying inside one comfortable stack.",
     "In practice that has meant building a Nexus statistics pipeline processing 10,000+ records through MongoDB aggregation, with BullMQ-driven email delivery producing automated daily admin reports; wiring payment flows through Paystack, Stripe, and PayPal; and stress-testing platform systems ahead of a large intern-onboarding event to make sure they held up under load.",
     "He also holds certifications in Project Management, Strategic Planning, and Leadership — practical grounding for the parts of the job that aren't just code: coordinating a 10-person team, reviewing pull requests, and mentoring the developers he teaches JavaScript and web development to.",

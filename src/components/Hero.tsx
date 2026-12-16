@@ -29,7 +29,7 @@ export function Hero() {
           {profile.positioning}
         </p>
         <p className="mt-1 font-data text-xs text-ink-dim">
-          {profile.location} · {profile.availability}
+          {profile.location}
         </p>
 
         <div className="mt-5">

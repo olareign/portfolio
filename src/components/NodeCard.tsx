@@ -15,7 +15,7 @@ interface NodeCardProps {
 }
 
 export function NodeCard({ project, index, total, onOpen }: NodeCardProps) {
-  const featured = project.tag === "PRIMARY";
+  const featured = project.tag === "PRIMARY" || project.tag === "LEAD";
   const status = STATUS_TONE[project.status];
   const employer = EMPLOYER_TONE[project.employer];
   const counter = `${String(index + 1).padStart(2, "0")}/${String(total).padStart(2, "0")}`;

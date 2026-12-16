@@ -29,7 +29,6 @@ export interface CvData {
   phone: string;
   linkedin: string;
   github: string;
-  availability: string;
   summary: string;
   skills: { label: string; items: string }[];
   experience: CvExperience[];
@@ -46,7 +45,6 @@ export const cvData: CvData = {
   phone: "+234 706 978 6151",
   linkedin: "linkedin.com/in/abdulrasaq-taofeeq-olarewaju",
   github: "github.com/olareign",
-  availability: "Open to remote & contract roles",
   summary:
     "Self-taught software engineer with 4+ years of professional experience building and shipping web applications end to end, with a backend focus. Have delivered across two companies, contributing to production platforms spanning AI-powered learning tools, real estate, care services, fintech, retail, education, and inventory management. Strong in Node.js, TypeScript, and NestJS backed by PostgreSQL, MongoDB, Redis, and BullMQ, with production frontend experience in React and Next.js, and hands-on experience integrating AI capabilities into live products. Have led a development team on frontend delivery, and continue to mentor developers and teach JavaScript. Currently expanding into Go, Python, and AI engineering.",
   skills: [
@@ -68,7 +66,7 @@ export const cvData: CvData = {
       role: "Development Team Lead",
       org: "Tobams Group",
       meta: "Backend development, team leadership; UK-based company (remote)",
-      years: "2023 — 2026",
+      years: "2023 — Present",
       bullets: [
         "Contributed to development across multiple AI-based company platforms including Nexus (nexus.tobamsgroup.com), RLK, RLM, and Rareeat, implementing features spanning backend services and frontend interfaces.",
         "Integrated AI capabilities into learning platforms (RLK and RLM) covering areas such as sustainability, leadership, and entrepreneurship, contributing to both feature integration and supporting engineering.",
@@ -105,10 +103,10 @@ export const cvData: CvData = {
     },
     {
       name: "SafePick — Child Pickup Authorization Platform",
-      meta: "Personal build",
+      meta: "Pacifylabs · lead developer",
       bullets: [
-        "Designed and built end to end a platform that lets schools and parents verify who is authorized to collect a child, closing a real safety gap.",
-        "Owns full architecture across backend and frontend using the core stack (Node.js/TypeScript/NestJS, PostgreSQL, Redis, React/Next.js).",
+        "Designed and built for Pacifylabs a platform that lets schools and parents verify who is authorized to collect a child, closing a real safety gap.",
+        "Led the architecture across backend and frontend using the core stack (Node.js/TypeScript/NestJS, PostgreSQL, Redis, React/Next.js).",
       ],
     },
   ],

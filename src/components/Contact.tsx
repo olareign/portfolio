@@ -1,4 +1,4 @@
-import { contact, profile } from "@/content";
+import { contact } from "@/content";
 import { BookShelf } from "./BookShelf";
 import { ContactForm } from "./ContactForm";
 
@@ -13,11 +13,6 @@ export function Contact({ num }: { num: number }) {
           <h2 className="mt-1 font-display text-2xl text-ink-bright sm:text-3xl">
             ESTABLISH CONTACT
           </h2>
-
-          <p className="mt-4 flex items-center gap-2 font-data text-xs text-accent-green">
-            <span className="h-1.5 w-1.5 animate-pulse bg-accent-green motion-reduce:animate-none" aria-hidden />
-            {profile.availability.toUpperCase()}
-          </p>
 
           <div className="reading-panel mt-6 max-w-lg divide-y divide-line font-data text-sm">
             <div className="readout-row py-3">
