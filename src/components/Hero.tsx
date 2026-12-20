@@ -4,8 +4,8 @@ import { SubjectFeed } from "./SubjectFeed";
 import { FocusCycler } from "./FocusCycler";
 import { CvDownload } from "./CvDownload";
 
-// "(learning)" entries stay in the capabilities table; the hero only cycles what's used in production.
-const focusItems = stack.flatMap((group) => group.items).filter((item) => !item.includes("(learning)"));
+// "(basics)" entries stay in the capabilities table; the hero only cycles what's used in production.
+const focusItems = stack.flatMap((group) => group.items).filter((item) => !item.includes("(basics)"));
 
 export function Hero() {
   return (

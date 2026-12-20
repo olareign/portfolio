@@ -12,7 +12,7 @@ export function CvDownload() {
       >
         OPEN DOSSIER
       </a>
-      <a href={profile.cvUrl} download className={SECONDARY_CTA}>
+      <a href={profile.cvUrl} download="Abdulrasaq-Taofeeq-Olarewaju-CV.pdf" className={SECONDARY_CTA}>
         DOWNLOAD CV
       </a>
       <a href={profile.cvBuilderUrl} target="_blank" rel="noreferrer" className={SECONDARY_CTA}>

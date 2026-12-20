@@ -84,7 +84,7 @@ const personJsonLd = {
   name: profile.name,
   alternateName: profile.handle,
   url: SITE_URL,
-  jobTitle: "Software Engineer",
+  jobTitle: "Backend-Leaning Full-Stack Engineer",
   description: profile.positioning,
   address: {
     "@type": "PostalAddress",

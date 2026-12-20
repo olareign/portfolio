@@ -4,7 +4,7 @@ import { useId, useState } from "react";
 import type { Certification } from "@/content";
 import { Modal } from "./Modal";
 
-export function CertificatePreview({ certification }: { certification: Certification }) {
+export function CertificatePreview({ certification }: { certification: Certification & { fileUrl: string } }) {
   const [open, setOpen] = useState(false);
   const titleId = useId();
 

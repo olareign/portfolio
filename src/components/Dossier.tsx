@@ -37,7 +37,14 @@ export function Dossier({ num }: { num: number }) {
             <ul className="mt-2 space-y-1">
               {certifications.map((c) => (
                 <li key={c.name}>
-                  <CertificatePreview certification={c} />
+                  {c.fileUrl ? (
+                    <CertificatePreview certification={{ ...c, fileUrl: c.fileUrl }} />
+                  ) : (
+                    <span className="font-data text-sm text-ink-bright">{c.name}</span>
+                  )}
+                  <span className="block font-data text-[11px] text-ink-dim">
+                    {c.issuer} · {c.year}
+                  </span>
                 </li>
               ))}
             </ul>

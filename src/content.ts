@@ -5,7 +5,7 @@ export const profile = {
   name: "Abdulrasaq Taofeeq Olarewaju",
   handle: "Olareign",
   subjectId: "SUBJ-0x88",
-  positioning: "Self-taught software engineer · 4+ yrs · backend-leaning fullstack",
+  positioning: "Backend-leaning full-stack engineer · 4+ yrs · Node.js, TypeScript, NestJS",
   location: "Ilorin, Kwara State, Nigeria",
   cvUrl: "/cv.pdf",
   /** Dosinex — the CV builder the "personalize for a role" CTA sends visitors to. */
@@ -42,24 +42,24 @@ export const timeline: TimelineEntry[] = [
     endYear: "present",
     location: "UK · remote",
     summary:
-      "Led a team of 10+ across a three-repo product spanning two domains on a shared API. Shipped and reviewed Nexus, RLK, RLM, and Rareeat.",
+      "Leads a cross-functional team of 10+ engineers on a three-repo product spanning two domains on a shared API: sprint planning, PR reviews, mentoring, release ownership and incident resolution. Built the Nexus statistics pipeline and AI/LLM features for RLK and RLM.",
   },
   {
     id: "pacifylabs",
     track: "pacifylabs",
-    org: "Pacifylabs",
-    role: "Software Engineer / Tutor",
+    org: "Pacifylabs Technologies Limited",
+    role: "Full Stack Developer · Project Manager & Technical Tutor",
     startYear: 2022,
     endYear: "present",
-    location: "Remote",
+    location: "Ilorin / remote",
     summary:
-      "Leads development of SafePick and builds across the product and client portfolio — SCIMS, D-SCIMS, Rakuxon, Àjọ, AI Staff, and more — while mentoring 20+ learners through backend and fullstack fundamentals.",
+      "Joined in 2022 as a website developer intern during NYSC; full stack developer since 2023. Leads the SafePick build and works across SCIMS, the Rakuxon platforms, Àjọ and AI as a Staff, while planning projects, running the office and teaching 20+ learners.",
   },
 ];
 
 export const timelineRange = { start: 2022, end: 2026 } as const;
 
-/** PRIMARY: his own product, owned end-to-end. LEAD: built and led for an employer. */
+/** PRIMARY: his own product, owned end-to-end. LEAD: built and led for an employer or client. */
 export type ProjectTag = "PRIMARY" | "LEAD" | "CONTRIBUTOR";
 
 export interface Project {
@@ -91,16 +91,16 @@ export const projects: Project[] = [
     tag: "LEAD",
     role: "Lead developer for Pacifylabs — architecture, backend and frontend",
     highlights: [
-      "Designed and built for Pacifylabs, closing a real safety gap in how schools release children.",
-      "Lets schools and parents verify who is authorized to collect a child before release.",
+      "NestJS API on PostgreSQL with Prisma, Redis and BullMQ.",
+      "Next.js PWAs for parents, delegates and school gates, with real-time events over Socket.io and FCM and Twilio alerts.",
     ],
     employer: "Pacifylabs",
     logo: "/logos/pacifylabs.png",
     type: "Child pickup authorization platform",
-    stack: ["NestJS", "PostgreSQL", "Next.js", "Redis"],
+    stack: ["NestJS", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Next.js", "Socket.io"],
     status: "LIVE",
     description:
-      "Built and led for Pacifylabs: a platform that verifies and authorizes who is allowed to pick up a child, reducing unauthorized-release risk for schools and guardians.",
+      "Leading the build for Pacifylabs: a platform that verifies who is allowed to pick up a child, so schools and guardians cut the risk of a child going home with the wrong person.",
   },
   {
     id: "dosinex",
@@ -110,25 +110,53 @@ export const projects: Project[] = [
     employer: "Independent",
     logo: "/logos/dosinex.png",
     type: "Portfolio & CV platform",
-    stack: ["Next.js", "NestJS", "PostgreSQL", "Redis"],
+    stack: ["Next.js", "NestJS", "PostgreSQL", "Neon", "Redis"],
     status: "LIVE",
     ai: true,
     url: "https://dosinex.com",
     description:
-      "Gives anyone with work to show a portfolio page, a CV people can download in the layout they choose, AI tailoring of that CV to a specific job, and an inbox for enquiries.",
+      "Gives anyone with work to show a public profile, a CV people can download in the layout they choose, AI tailoring of that CV to a specific job, and an inbox for enquiries.",
     highlights: [
       "Own product, live at dosinex.com and open to every profession.",
       "AI tailors a CV to a job description without inventing experience.",
+      "Next up: an AI interview agent on a Python FastAPI service.",
     ],
+  },
+  {
+    id: "system-design-studio",
+    name: "System Design Studio",
+    tag: "PRIMARY",
+    role: "Founder — product and engineering",
+    employer: "Independent",
+    type: "AI edtech platform for system design practice",
+    stack: ["FastAPI", "Python", "Next.js", "React Flow"],
+    status: "IN PROGRESS",
+    ai: true,
+    description:
+      "A canvas where learners compose service architectures and get them scored against set requirements, with async mock interviews.",
+  },
+  {
+    id: "ask-the-constitution",
+    name: "Ask the Constitution",
+    tag: "PRIMARY",
+    role: "Builder — AI engineering showcase",
+    employer: "Independent",
+    type: "Q&A app on Nigeria's Constitution",
+    stack: ["Python", "FastAPI", "RAG", "n8n"],
+    status: "IN PROGRESS",
+    ai: true,
+    description:
+      "Answers questions on Nigeria's Constitution with retrieval-augmented generation, plus an n8n Telegram bot. Built in Python as an AI engineering showcase.",
   },
   {
     id: "nexus",
     name: "Nexus",
     tag: "CONTRIBUTOR",
-    role: "Contributor — backend services and reporting",
+    role: "Contributor — statistics pipeline, reporting and load testing",
     highlights: [
       "Statistics pipeline processing 10,000+ records with MongoDB aggregation pipelines.",
-      "BullMQ-driven email delivery producing automated daily admin reports.",
+      "BullMQ-scheduled daily admin email reports.",
+      "Stress-tested the platform ahead of a large intern onboarding event.",
     ],
     employer: "Tobams Group",
     platform: "nexus.tobamsgroup.com",
@@ -138,13 +166,13 @@ export const projects: Project[] = [
     status: "LIVE",
     ai: true,
     description:
-      "Built a platform statistics pipeline processing 10k+ records with MongoDB aggregation pipelines, plus BullMQ-driven automated daily admin email reports.",
+      "Engineered the platform statistics pipeline, processing 10k+ records with MongoDB aggregation, and BullMQ-scheduled daily admin email reports.",
   },
   {
     id: "rlk",
     name: "RLK",
     tag: "CONTRIBUTOR",
-    role: "Contributor — AI feature integration",
+    role: "Contributor — backend services and AI/LLM integration",
     employer: "Tobams Group",
     logo: "/logos/tobams-group-icon.png",
     type: "AI-integrated learning platform",
@@ -152,13 +180,13 @@ export const projects: Project[] = [
     status: "IN PROGRESS",
     ai: true,
     description:
-      "Integrated AI capabilities into a learning platform covering sustainability, leadership, and entrepreneurship.",
+      "Built backend services and AI/LLM integrations for a learning platform on sustainability, leadership and entrepreneurship.",
   },
   {
     id: "rlm",
     name: "RLM",
     tag: "CONTRIBUTOR",
-    role: "Contributor — AI feature integration",
+    role: "Contributor — backend services and AI/LLM integration",
     employer: "Tobams Group",
     logo: "/logos/tobams-group-icon.png",
     type: "AI-integrated learning platform",
@@ -166,7 +194,7 @@ export const projects: Project[] = [
     status: "IN PROGRESS",
     ai: true,
     description:
-      "Integrated AI capabilities into a learning platform covering sustainability, leadership, and entrepreneurship.",
+      "Built backend services and AI/LLM integrations for a sister learning platform on sustainability, leadership and entrepreneurship.",
   },
   {
     id: "rareeat",
@@ -182,73 +210,98 @@ export const projects: Project[] = [
     description: "Contributed to product engineering across the Tobams Group platform.",
   },
   {
-    id: "rakuxon-care",
-    name: "Rakuxon Care",
+    id: "tobams-lms",
+    name: "Tobams LMS",
     tag: "CONTRIBUTOR",
-    role: "Contributor — site build",
-    employer: "Pacifylabs",
-    logo: "/logos/rakuxon-care.png",
-    type: "Marketing & enquiry site (UK care sector)",
-    stack: ["Node.js", "PostgreSQL", "React"],
+    role: "Contributor",
+    employer: "Tobams Group",
+    logo: "/logos/tobams-group-icon.png",
+    type: "Company learning management system",
+    stack: ["Node.js"],
     status: "LIVE",
-    description:
-      "Built a dual-audience marketing and enquiry site covering home-care services and B2B care-business enablement.",
+    description: "Contributed to the company's learning management system.",
+  },
+  {
+    id: "tobams-website",
+    name: "Tobams Group website",
+    tag: "LEAD",
+    role: "Led the frontend team",
+    employer: "Tobams Group",
+    logo: "/logos/tobams-group-icon.png",
+    type: "Company website",
+    stack: ["React", "Next.js"],
+    status: "LIVE",
+    description: "Led the frontend team that built the Tobams Group website.",
   },
   {
     id: "scims",
     name: "SCIMS",
     tag: "CONTRIBUTOR",
-    role: "Contributor — fullstack features",
+    role: "Contributor — backend and frontend features",
     highlights: [
-      "Multi-store system handling 10,000+ products.",
-      "Stock tracking, business analytics, and notification/payment integrations.",
+      "All-in-one POS, inventory and analytics for retail, restaurant, pharmacy and service businesses, handling 10,000+ products.",
+      "Stock tracking, notifications and payment integrations.",
     ],
     employer: "Pacifylabs",
     logo: "/logos/pacifylabs.png",
-    type: "Multi-store POS & inventory system",
+    type: "POS, inventory & analytics platform (scims.app)",
     stack: ["Node.js", "PostgreSQL", "React"],
     status: "LIVE",
     description:
-      "Multi-store point-of-sale and inventory system handling 10k+ products, with stock tracking, business analytics, and notification/payment integrations.",
-  },
-  {
-    id: "edumimi",
-    name: "EduMimi",
-    tag: "CONTRIBUTOR",
-    role: "Contributor — backend and frontend features",
-    employer: "Pacifylabs",
-    logo: "/logos/pacifylabs.png",
-    type: "Tutoring & school-management platform",
-    stack: ["Node.js", "Next.js"],
-    status: "LIVE",
-    description: "Contributed backend and frontend features for a tutoring/courses and school-management platform.",
-  },
-  {
-    id: "kudipay",
-    name: "KudiPay",
-    tag: "CONTRIBUTOR",
-    role: "Tester and technical reviewer",
-    employer: "Pacifylabs",
-    logo: "/logos/pacifylabs.png",
-    type: "Fintech wallet & bill-payment platform",
-    stack: ["Node.js"],
-    status: "SHIPPED",
-    description:
-      "Tester and technical reviewer for wallet-funding and automated airtime, data, and bill-payment flows, focused on transaction reliability.",
+      "scims.app: an all-in-one POS, inventory and analytics platform for retail, restaurant, pharmacy and service businesses, handling 10k+ products.",
   },
   {
     id: "d-scims",
-    name: "D-SCIMS",
+    name: "SCIMS Store",
     tag: "CONTRIBUTOR",
     role: "Contributor — fullstack",
     employer: "Pacifylabs",
     logo: "/logos/d-scims.png",
-    type: "Dealer inventory & sales PWA",
+    type: "Inventory & sales for phone and gadget dealers (scims.store)",
     stack: ["NestJS", "PostgreSQL", "BullMQ", "Next.js"],
     status: "LIVE",
     url: "https://i.scims.app",
     description:
-      "Inventory, sales, credit ledger, and device provenance for dealers of phones, laptops, and other gadgets — an installable PWA on a multi-tenant stack.",
+      "scims.store: inventory, sales, credit ledger and device history for Nigerian phone and gadget dealers, as an installable PWA on a multi-tenant stack.",
+  },
+  {
+    id: "rakuxon-city",
+    name: "Rakuxon City",
+    tag: "LEAD",
+    role: "Built end to end — site and custom Next.js admin dashboard",
+    employer: "Pacifylabs",
+    logo: "/logos/rakuxon-city.png",
+    type: "Real estate site (Nigeria)",
+    stack: ["Next.js", "TypeScript"],
+    status: "IN PROGRESS",
+    description:
+      "Real estate site running two tracks under one brand — land sold direct to buyers and completed or in-build homes — plus a gated investor lane, managed from a custom admin dashboard instead of a plugin CMS.",
+  },
+  {
+    id: "trustbridge",
+    name: "TrustBridge",
+    tag: "LEAD",
+    role: "Built end to end — site and custom Next.js admin dashboard",
+    employer: "Pacifylabs",
+    logo: "/logos/trustbridge.png",
+    type: "Immigration services website (UK)",
+    stack: ["Next.js", "TypeScript"],
+    status: "IN PROGRESS",
+    description:
+      "Client website for a UK immigration services firm, built to a full PRD and design system, with a custom admin dashboard instead of a plugin CMS.",
+  },
+  {
+    id: "ablin",
+    name: "Ablin",
+    tag: "LEAD",
+    role: "Built end to end — site and custom Next.js admin dashboard",
+    employer: "Pacifylabs",
+    logo: "/logos/ablin.png",
+    type: "GRC advisory website (UK)",
+    stack: ["Next.js", "TypeScript"],
+    status: "IN PROGRESS",
+    description:
+      "Site for a UK governance, risk and compliance advisory firm, with a server-side contact flow and a custom admin dashboard instead of a plugin CMS.",
   },
   {
     id: "rakuxon-path",
@@ -265,10 +318,23 @@ export const projects: Project[] = [
       "Multi-tenant study-abroad recruitment platform. Built the university catalogue and the public site on a shared NestJS API.",
   },
   {
+    id: "rakuxon-care",
+    name: "Rakuxon Care",
+    tag: "CONTRIBUTOR",
+    role: "Contributor — features",
+    employer: "Pacifylabs",
+    logo: "/logos/rakuxon-care.png",
+    type: "Marketing & enquiry site (UK care sector)",
+    stack: ["Node.js", "PostgreSQL", "React"],
+    status: "LIVE",
+    description:
+      "Dual-audience marketing and enquiry site covering home-care services and B2B care-business enablement.",
+  },
+  {
     id: "ajo",
     name: "Àjọ",
     tag: "CONTRIBUTOR",
-    role: "Contributor — fullstack",
+    role: "Contributor — fullstack, web and admin",
     employer: "Pacifylabs",
     logo: "/logos/ajo.png",
     type: "Savings & rotating-group (èsúsú) app",
@@ -279,7 +345,7 @@ export const projects: Project[] = [
   },
   {
     id: "ai-staff",
-    name: "AI Staff",
+    name: "AI as a Staff",
     tag: "CONTRIBUTOR",
     role: "Contributor — fullstack",
     employer: "Pacifylabs",
@@ -289,45 +355,102 @@ export const projects: Project[] = [
     status: "IN PROGRESS",
     ai: true,
     description:
-      "SaaS where businesses hire AI staff that do real work inside limits the business sets. Launch roles are social media and sales manager, with new roles added as definitions.",
+      "SaaS where businesses hire AI social media and sales agents that do real work inside limits the business sets.",
   },
   {
-    id: "rakuxon-city",
-    name: "Rakuxon City",
+    id: "edumimi",
+    name: "EduMimi",
     tag: "CONTRIBUTOR",
-    role: "Contributor — site build",
+    role: "QA tester",
     employer: "Pacifylabs",
-    logo: "/logos/rakuxon-city.png",
-    type: "Real estate site (Nigeria)",
-    stack: ["Next.js", "TypeScript"],
-    status: "IN PROGRESS",
+    logo: "/logos/pacifylabs.png",
+    type: "Tutoring & school-management platform",
+    stack: ["Node.js", "Next.js"],
+    status: "LIVE",
+    description: "QA tester for a tutoring, courses and school-management platform.",
+  },
+  {
+    id: "kudipot",
+    name: "KudiPot",
+    tag: "CONTRIBUTOR",
+    role: "Tester and technical reviewer",
+    employer: "Pacifylabs",
+    logo: "/logos/pacifylabs.png",
+    type: "Fintech wallet & bill-payment platform",
+    stack: ["Node.js"],
+    status: "SHIPPED",
     description:
-      "Real estate site running two tracks under one brand — land sold direct to buyers and completed or in-build homes — plus a gated investor lane.",
+      "Tester and technical reviewer for wallet-funding and automated airtime, data, and bill-payment flows, focused on transaction reliability.",
   },
   {
-    id: "trustbridge",
-    name: "TrustBridge",
-    tag: "CONTRIBUTOR",
-    role: "Contributor — site build",
-    employer: "Pacifylabs",
-    logo: "/logos/trustbridge.png",
-    type: "Immigration services website (UK)",
-    stack: ["Next.js", "TypeScript"],
-    status: "IN PROGRESS",
-    description: "Client website for a UK immigration services firm, built to a full PRD and design system.",
-  },
-  {
-    id: "ablin",
-    name: "Ablin",
-    tag: "CONTRIBUTOR",
-    role: "Contributor — site build",
-    employer: "Pacifylabs",
-    logo: "/logos/ablin.png",
-    type: "GRC advisory website",
-    stack: ["Next.js", "TypeScript"],
-    status: "IN PROGRESS",
+    id: "mobile-mechanics",
+    name: "Mobile Mechanics",
+    tag: "LEAD",
+    role: "Contract backend developer (2025)",
+    employer: "Independent",
+    type: "Platform connecting car owners with nearby mechanics",
+    stack: ["Node.js", "Cron jobs", "Geolocation"],
+    status: "SHIPPED",
     description:
-      "Marketing site for a governance, risk, and compliance advisory consultancy, with a server-side contact flow and no separate backend.",
+      "Built the backend: geolocation matching of mechanics to car owners, cron and background jobs, car-service and mechanic modules, file uploads and structured logging. Also wrote the technical proposal and system requirements.",
+  },
+  {
+    id: "edata",
+    name: "E-Consult · Edata",
+    tag: "CONTRIBUTOR",
+    role: "Contract JavaScript developer (2025)",
+    employer: "Independent",
+    type: "NIN slip & ID card platform",
+    stack: ["JavaScript"],
+    status: "SHIPPED",
+    description:
+      "Designed and built the UI and client logic for NIN slip and ID card generation, letting users pay for and print their NIN, plus merchant and personal dashboard views.",
+  },
+  {
+    id: "gts-platform",
+    name: "GTS Platform",
+    tag: "LEAD",
+    role: "Wrote the PRD, sprint plan and build rules",
+    employer: "Independent",
+    type: "Multi-tenant retail system for a Nigerian retail brand",
+    stack: ["Next.js", "Supabase", "Paystack"],
+    status: "SHIPPED",
+    description:
+      "Wrote the PRD and 14 sprint contracts across 12 sprints, and set the build rules: Next.js 15, Supabase with row-level security, Paystack webhooks as the only order confirmation, money in kobo, multi-location stock.",
+  },
+  {
+    id: "owambe-space",
+    name: "Owambe Space",
+    tag: "LEAD",
+    role: "Built the waitlist backend",
+    employer: "Independent",
+    type: "Event venue marketplace",
+    stack: ["NestJS", "PostgreSQL", "TypeORM"],
+    status: "SHIPPED",
+    description:
+      "Built the waitlist API from scratch with consistent response envelopes, strict input security and handoff docs.",
+  },
+  {
+    id: "lawluxe-nails",
+    name: "Lawluxe Nails",
+    tag: "LEAD",
+    role: "Built the site",
+    employer: "Independent",
+    type: "Salon website with booking and a press-on nail shop",
+    stack: ["Next.js"],
+    status: "SHIPPED",
+    description: "Next.js site with service pricing, online booking, a nail-art gallery and an online shop.",
+  },
+  {
+    id: "projectvault",
+    name: "ProjectVault",
+    tag: "LEAD",
+    role: "Built the app",
+    employer: "Independent",
+    type: "Research and thesis repository for university departments",
+    stack: ["Next.js"],
+    status: "SHIPPED",
+    description: "Next.js app for departments to store and find student research securely.",
   },
 ];
 
@@ -337,11 +460,25 @@ export interface StackGroup {
 }
 
 export const stack: StackGroup[] = [
-  { label: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Go (learning)", "Python (learning)"] },
-  { label: "Backend", items: ["Node.js", "NestJS", "Express", "REST APIs"] },
-  { label: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
-  { label: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "BullMQ"] },
-  { label: "AI & Integrations", items: ["AI/LLM integration", "Paystack", "Stripe", "PayPal"] },
+  { label: "Languages", items: ["TypeScript", "JavaScript (ES6+)", "SQL", "Python", "C#", "Go (basics)", "HTML", "CSS"] },
+  {
+    label: "Backend & APIs",
+    items: ["Node.js", "NestJS", "Express", "REST APIs", "Swagger / OpenAPI", "JWT Auth & RBAC", "Socket.io", "FastAPI", "ASP.NET Core"],
+  },
+  {
+    label: "Data & Queues",
+    items: ["PostgreSQL", "MongoDB", "Redis", "BullMQ", "Cron jobs", "Prisma", "TypeORM", "Mongoose", "Supabase", "Neon"],
+  },
+  { label: "Frontend", items: ["React", "Next.js (App Router)", "Tailwind CSS", "shadcn/ui", "PWAs", "React Flow"] },
+  {
+    label: "Payments & Services",
+    items: ["Paystack", "Stripe", "PayPal", "Twilio", "Firebase Cloud Messaging", "Cloudinary", "Geolocation", "SMTP email"],
+  },
+  {
+    label: "Cloud & Delivery",
+    items: ["AWS S3", "Vercel", "Render", "Cloudflare", "Git & GitHub flow", "Git-based CI/CD", "pnpm & Turborepo"],
+  },
+  { label: "AI & Tooling", items: ["LLM integration", "RAG", "n8n automations", "Claude Code"] },
 ];
 
 export interface Stat {
@@ -362,25 +499,31 @@ export const stats: Stat[] = [
 
 export interface Certification {
   name: string;
-  fileUrl: string;
+  issuer: string;
+  year: number;
+  /** PDF under /public. Certificates without a file show as plain text. */
+  fileUrl?: string;
 }
 
 export const certifications: Certification[] = [
-  { name: "Project Management", fileUrl: "/certificates/project-management.pdf" },
-  { name: "Strategic Planning", fileUrl: "/certificates/strategic-planning.pdf" },
-  { name: "Leadership Certificate", fileUrl: "/certificates/leadership.pdf" },
+  { name: "Project Management (Level 7 Diploma)", issuer: "CPD", year: 2024, fileUrl: "/certificates/project-management.pdf" },
+  { name: "Leadership Certificate", issuer: "CPD", year: 2024, fileUrl: "/certificates/leadership.pdf" },
+  { name: "Strategic Planning", issuer: "CPD", year: 2024, fileUrl: "/certificates/strategic-planning.pdf" },
+  { name: "Introduction to Career Skills in Software Development", issuer: "DevCareer Academy", year: 2023 },
+  { name: "Web Development Certification", issuer: "freeCodeCamp", year: 2022 },
+  { name: "Basic First Aid Certificate", issuer: "NYSC", year: 2022 },
 ];
 
 export const bio = {
   paragraphs: [
-    "Olareign studied Chemistry at university — then taught himself software engineering from scratch and has spent the 4+ years since building and shipping backend-leaning fullstack products in production.",
-    "Since 2023 he has led a development team of 10+ at Tobams Group (UK, remote), shipping across the Nexus, RLK, RLM, and Rareeat platforms — three repos, two domains, one shared API.",
-    "He's been a software engineer and tutor at Pacifylabs since 2022, where he leads development of SafePick and builds across the company's products and client work: SCIMS and D-SCIMS, EduMimi, KudiPay, Àjọ, AI Staff, the Rakuxon family (Care, Path, and City), and client sites for TrustBridge and Ablin — all while mentoring 20+ learners through JavaScript and web development.",
-    "The self-taught path shows up in how he works: strong on fundamentals, comfortable reading unfamiliar codebases, and expanding deliberately into Go, Python, and AI engineering rather than staying inside one comfortable stack.",
-    "In practice that has meant building a Nexus statistics pipeline processing 10,000+ records through MongoDB aggregation, with BullMQ-driven email delivery producing automated daily admin reports; wiring payment flows through Paystack, Stripe, and PayPal; and stress-testing platform systems ahead of a large intern-onboarding event to make sure they held up under load.",
-    "He also holds certifications in Project Management, Strategic Planning, and Leadership — practical grounding for the parts of the job that aren't just code: coordinating a 10-person team, reviewing pull requests, and mentoring the developers he teaches JavaScript and web development to.",
+    "Olareign is a backend-leaning full-stack engineer with 4+ years across the full software development lifecycle. He studied Chemistry at university, taught himself software engineering, and now builds scalable, production-grade systems on Node.js, TypeScript and NestJS, with PostgreSQL, MongoDB and Redis, and React and Next.js on the client.",
+    "Since 2023 he has been Development Team Lead at Tobams Group (UK, remote), leading a cross-functional team of 10+ engineers on a three-repo product spanning two domains on a shared API: sprint planning, pull-request reviews, mentoring, release ownership and production incident resolution. He engineered the Nexus statistics pipeline (10,000+ records through MongoDB aggregation, with BullMQ-scheduled daily admin reports), stress-tested the platform ahead of a large intern onboarding, and built backend services and AI/LLM integrations for the RLK and RLM learning platforms. He also designed hiring assessments for about 75 backend intern applicants and is drafting the team's SLA and incident severity framework.",
+    "At Pacifylabs he started in 2022 as a website developer intern during his NYSC year and has been a full stack developer since 2023. He leads the SafePick build, works on SCIMS (scims.app and scims.store), built the Rakuxon platform and the Rakuxon City, TrustBridge and Ablin sites end to end with custom admin dashboards, and has shipped features on Megamart, BookMyTime, Rakuxon Care, Rakuxon Path, Àjọ and AI as a Staff.",
+    "Across that work he has implemented JWT auth and RBAC, Paystack, Stripe and PayPal payments, and transactional email, including an SMTP relay microservice built to get around a host's outbound mail restriction, and tuned MongoDB and PostgreSQL indexes and queries.",
+    "He also brings the parts of the job that aren't just code: at Pacifylabs he plans projects and sprints, runs market research and product evaluation, runs office operations and recruitment, and teaches JavaScript and backend fundamentals to 20+ learners. In 2025 he took contract work too, building the backend for Mobile Mechanics and the NIN slip and ID card flow for E-Consult's Edata platform.",
+    "Outside his roles he runs Olareign, his own imprint for engineering books and technical consulting, and builds Dosinex and System Design Studio. He is growing into AI engineering with Python and FastAPI, starting with Ask the Constitution, a retrieval-augmented Q&A app on Nigeria's Constitution.",
   ],
-  education: "B.Sc. Chemistry, Ekiti State University (2016–2022). Self-taught in software engineering.",
+  education: "B.Sc. (Hons) Chemistry, Ekiti State University, Ado-Ekiti, Nigeria (2016–2022).",
 };
 
 export interface Book {
@@ -411,7 +554,7 @@ export const books: Book[] = [
   },
   {
     title: "Python Before AI",
-    subtitle: "Nine Projects for Future AI Engineers",
+    subtitle: "Nine Projects to Build the Foundation Every AI Engineer Needs",
     meta: "Modern, typed Python 3.13 · From Go to AI-ready code",
     cover: "/books/python-before-ai.png",
     salesUrl: SELAR_STORE_URL,

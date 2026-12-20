@@ -10,7 +10,7 @@ export function Capabilities({ num }: { num: number }) {
         DETECTED CAPABILITIES
       </h2>
 
-      <div className="reading-panel mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="reading-panel mt-8 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {stack.map((group) => (
           <div key={group.label}>
             <p className="font-data text-xs tracking-[0.15em] text-accent-blue">{group.label}</p>

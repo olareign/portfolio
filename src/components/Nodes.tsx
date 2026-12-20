@@ -59,7 +59,7 @@ export function Nodes({ num }: { num: number }) {
       </h2>
       <p className="mt-3 max-w-xl font-prose text-sm text-ink">
         Projects flagged and processed. Primary entities are owned end-to-end; lead entities were
-        built and led for an employer; everything else is contributor work, tagged by employer.
+        built and led for an employer or client; everything else is contributor work, tagged by employer.
         Open any file for the full record.
       </p>
 
