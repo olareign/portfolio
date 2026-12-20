@@ -89,7 +89,7 @@ export const projects: Project[] = [
     id: "safepick",
     name: "SafePick",
     tag: "LEAD",
-    role: "Lead developer for Pacifylabs — architecture, backend and frontend",
+    role: "Leading the project for Pacifylabs — architecture, backend and frontend",
     highlights: [
       "NestJS API on PostgreSQL with Prisma, Redis and BullMQ.",
       "Next.js PWAs for parents, delegates and school gates, with real-time events over Socket.io and FCM and Twilio alerts.",
@@ -98,7 +98,7 @@ export const projects: Project[] = [
     logo: "/logos/pacifylabs.png",
     type: "Child pickup authorization platform",
     stack: ["NestJS", "PostgreSQL", "Prisma", "Redis", "BullMQ", "Next.js", "Socket.io"],
-    status: "LIVE",
+    status: "IN PROGRESS",
     description:
       "Leading the build for Pacifylabs: a platform that verifies who is allowed to pick up a child, so schools and guardians cut the risk of a child going home with the wrong person.",
   },
@@ -518,7 +518,7 @@ export const bio = {
   paragraphs: [
     "Olareign is a backend-leaning full-stack engineer with 4+ years across the full software development lifecycle. He studied Chemistry at university, taught himself software engineering, and now builds scalable, production-grade systems on Node.js, TypeScript and NestJS, with PostgreSQL, MongoDB and Redis, and React and Next.js on the client.",
     "Since 2023 he has been Development Team Lead at Tobams Group (UK, remote), leading a cross-functional team of 10+ engineers on a three-repo product spanning two domains on a shared API: sprint planning, pull-request reviews, mentoring, release ownership and production incident resolution. He engineered the Nexus statistics pipeline (10,000+ records through MongoDB aggregation, with BullMQ-scheduled daily admin reports), stress-tested the platform ahead of a large intern onboarding, and built backend services and AI/LLM integrations for the RLK and RLM learning platforms. He also designed hiring assessments for about 75 backend intern applicants and is drafting the team's SLA and incident severity framework.",
-    "At Pacifylabs he started in 2022 as a website developer intern during his NYSC year and has been a full stack developer since 2023. He leads the SafePick build, works on SCIMS (scims.app and scims.store), built the Rakuxon platform and the Rakuxon City, TrustBridge and Ablin sites end to end with custom admin dashboards, and has shipped features on Megamart, BookMyTime, Rakuxon Care, Rakuxon Path, Àjọ and AI as a Staff.",
+    "At Pacifylabs he started in 2022 as a website developer intern during his NYSC year and has been a full stack developer since 2023. He leads the SafePick build, works on SCIMS (scims.app and scims.store), built the Rakuxon platform and the Rakuxon City, TrustBridge and Ablin sites end to end with custom admin dashboards, and has shipped features on Rakuxon Care, Rakuxon Path, Àjọ and AI as a Staff.",
     "Across that work he has implemented JWT auth and RBAC, Paystack, Stripe and PayPal payments, and transactional email, including an SMTP relay microservice built to get around a host's outbound mail restriction, and tuned MongoDB and PostgreSQL indexes and queries.",
     "He also brings the parts of the job that aren't just code: at Pacifylabs he plans projects and sprints, runs market research and product evaluation, runs office operations and recruitment, and teaches JavaScript and backend fundamentals to 20+ learners. In 2025 he took contract work too, building the backend for Mobile Mechanics and the NIN slip and ID card flow for E-Consult's Edata platform.",
     "Outside his roles he runs Olareign, his own imprint for engineering books and technical consulting, and builds Dosinex and System Design Studio. He is growing into AI engineering with Python and FastAPI, starting with Ask the Constitution, a retrieval-augmented Q&A app on Nigeria's Constitution.",
