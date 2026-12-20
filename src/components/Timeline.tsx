@@ -13,7 +13,11 @@ const YEARS = Array.from(
 const TRACK_TONE: Record<TimelineTrack, { fill: string; text: string }> = {
   tobams: { fill: "bg-accent-blue", text: "text-accent-blue" },
   pacifylabs: { fill: "bg-accent-amber", text: "text-accent-amber" },
+  contract: { fill: "bg-accent-green", text: "text-accent-green" },
 };
+
+// A role that starts and ends in the same year still gets a visible bar: half a year's width.
+const MIN_BAR_PCT = 100 / (timelineRange.end - timelineRange.start) / 2;
 
 function yearToPct(year: number) {
   const clamped = Math.min(Math.max(year, timelineRange.start), timelineRange.end);
@@ -36,10 +40,10 @@ interface TrackBarProps {
 
 function TrackBar({ entry, scanned, year }: TrackBarProps) {
   const left = yearToPct(entry.startYear);
-  const width = yearToPct(endYearOf(entry)) - left;
+  const width = Math.max(yearToPct(endYearOf(entry)) - left, MIN_BAR_PCT);
   const active = isActiveIn(entry, year);
   const tone = TRACK_TONE[entry.track];
-  const projectCount = projects.filter((p) => p.employer === entry.org).length;
+  const projectCount = projects.filter((p) => entry.projectIds?.includes(p.id)).length;
 
   return (
     <div
@@ -51,7 +55,11 @@ function TrackBar({ entry, scanned, year }: TrackBarProps) {
         <p className={`font-data text-sm ${active ? tone.text : "text-ink-bright"}`}>{entry.org}</p>
         <p className="font-data text-xs text-ink-dim">{entry.role}</p>
         <p className="mt-1 font-data text-[11px] text-ink-dim">
-          {entry.startYear} — {entry.endYear === "present" ? "PRESENT" : entry.endYear} · {entry.location}
+          {entry.period ??
+            (entry.startYear === entry.endYear
+              ? entry.startYear
+              : `${entry.startYear} — ${entry.endYear === "present" ? "PRESENT" : entry.endYear}`)}{" "}
+          · {entry.location}
         </p>
       </div>
       <div>
@@ -69,11 +77,16 @@ function TrackBar({ entry, scanned, year }: TrackBarProps) {
             aria-hidden
           />
         </div>
-        <p className="mt-2 max-w-md font-prose text-sm leading-relaxed text-ink">{entry.summary}</p>
+        <ul className="mt-2 max-w-2xl list-disc space-y-1 pl-4 font-prose text-sm leading-relaxed text-ink marker:text-ink-dim">
+          {entry.bullets.map((b) => (
+            <li key={b}>{b}</li>
+          ))}
+        </ul>
         <p className="mt-1.5 font-data text-[11px] text-ink-dim">
           {active ? (
             <>
-              <span className={tone.text}>● ACTIVE IN {year}</span> · {projectCount} projects on file
+              <span className={tone.text}>● ACTIVE IN {year}</span>
+              {projectCount > 0 && <> · {projectCount} projects on file</>}
             </>
           ) : (
             <>○ NOT ACTIVE IN {year}</>

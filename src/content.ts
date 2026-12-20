@@ -19,7 +19,7 @@ export const contact = {
   github: "https://github.com/olareign",
 };
 
-export type TimelineTrack = "tobams" | "pacifylabs";
+export type TimelineTrack = "tobams" | "pacifylabs" | "contract";
 
 export interface TimelineEntry {
   id: string;
@@ -28,32 +28,113 @@ export interface TimelineEntry {
   role: string;
   startYear: number;
   endYear: number | "present";
+  /** Shown in place of the year range when the CV gives months. */
+  period?: string;
   location: string;
-  summary: string;
+  bullets: string[];
+  /** Ids from `projects` that belong to this role. */
+  projectIds?: string[];
 }
 
 export const timeline: TimelineEntry[] = [
   {
     id: "tobams",
     track: "tobams",
-    org: "Tobams Group",
+    org: "Tobams Group (UK)",
     role: "Development Team Lead",
     startYear: 2023,
     endYear: "present",
-    location: "UK · remote",
-    summary:
-      "Leads a cross-functional team of 10+ engineers on a three-repo product spanning two domains on a shared API: sprint planning, PR reviews, mentoring, release ownership and incident resolution. Built the Nexus statistics pipeline and AI/LLM features for RLK and RLM.",
+    location: "Remote",
+    bullets: [
+      "Lead a cross-functional team of 10+ engineers on a three-repository product spanning two domains on a shared API: sprint planning, pull-request reviews, mentoring, release ownership and production incident resolution.",
+      "Nexus: engineered the platform statistics pipeline, processing 10,000+ records with MongoDB aggregation, and BullMQ-scheduled daily admin email reports; stress-tested the platform ahead of a large intern onboarding event.",
+      "RLK & RLM: built backend services and AI/LLM integrations for learning platforms on sustainability, leadership and entrepreneurship; contributed to Rareeat and the company LMS, and led the frontend team on the Tobams Group website.",
+      "Designed technical hiring assessments, scoring rubrics and structured reviews for ~75 backend intern applicants; delivered payment-gateway market research and platform evaluations to the CEO; drafting the team's SLA and incident severity framework.",
+    ],
+    projectIds: ["nexus", "rlk", "rlm", "rareeat", "tobams-lms", "tobams-website"],
   },
   {
-    id: "pacifylabs",
+    id: "pacifylabs-fullstack",
     track: "pacifylabs",
     org: "Pacifylabs Technologies Limited",
-    role: "Full Stack Developer · Project Manager & Technical Tutor",
-    startYear: 2022,
+    role: "Full Stack Developer",
+    startYear: 2023,
     endYear: "present",
-    location: "Ilorin / remote",
-    summary:
-      "Joined in 2022 as a website developer intern during NYSC; full stack developer since 2023. Leads the SafePick build and works across SCIMS, the Rakuxon platforms, Àjọ and AI as a Staff, while planning projects, running the office and teaching 20+ learners.",
+    location: "Ilorin / Remote",
+    bullets: [
+      "SafePick: lead the build of a child pickup authorization platform: NestJS API, PostgreSQL with Prisma, Redis and BullMQ, Next.js PWAs for parents, delegates and school gates, real-time events over Socket.io, and FCM and Twilio alerts.",
+      "SCIMS, two live products: scims.app, an all-in-one POS, inventory and analytics platform for retail, restaurant, pharmacy and service businesses (10k+ products), and scims.store, inventory and sales for Nigerian phone and gadget dealers; built backend and frontend features, stock tracking, notifications and payment integrations.",
+      "Built end to end the Rakuxon platform and the Rakuxon City (real estate), TrustBridge (UK immigration) and Ablin Limited (UK GRC advisory) sites, each with a custom Next.js admin dashboard in place of a plugin CMS.",
+      "Shipped features on Rakuxon Care, Rakuxon Path, Àjọ (savings and rotating-group app, web and admin) and AI as a Staff (AI social media and sales agents); QA tester on EduMimi and tester and technical reviewer on KudiPot.",
+      "Implemented JWT auth and RBAC, Paystack, Stripe and PayPal payments, and transactional email, including an SMTP relay microservice to bypass a host's outbound mail restriction; optimised MongoDB and PostgreSQL indexing and queries.",
+    ],
+    projectIds: [
+      "safepick",
+      "scims",
+      "d-scims",
+      "rakuxon-city",
+      "trustbridge",
+      "ablin",
+      "rakuxon-path",
+      "rakuxon-care",
+      "ajo",
+      "ai-staff",
+      "edumimi",
+      "kudipot",
+    ],
+  },
+  {
+    id: "pacifylabs-pm",
+    track: "pacifylabs",
+    org: "Pacifylabs Technologies Limited",
+    role: "Project Manager, Office Administrator & Technical Tutor",
+    startYear: 2023,
+    endYear: "present",
+    location: "Ilorin",
+    bullets: [
+      "Plan projects and sprints, run market research and product evaluation before launch, and report progress to management across the product suite.",
+      "Run office operations, contracts, job postings and recruitment; managed the company's social media pages for about six months, writing campaign copy and design briefs.",
+      "Teach JavaScript and backend fundamentals to 20+ learners, supervise their projects and run code reviews.",
+    ],
+  },
+  {
+    id: "mobile-mechanics",
+    track: "contract",
+    org: "Mobile Mechanics",
+    role: "Backend Developer (Contract)",
+    startYear: 2025,
+    endYear: 2025,
+    location: "Remote",
+    bullets: [
+      "Built the backend for a platform that connects car owners with nearby mechanics: geolocation matching of mechanics to car owners, cron and background jobs, car-service and mechanic modules, file uploads and structured logging; wrote the technical proposal and system requirements.",
+    ],
+    projectIds: ["mobile-mechanics"],
+  },
+  {
+    id: "e-consult",
+    track: "contract",
+    org: "E-Consult · Edata platform",
+    role: "JavaScript Developer (Contract)",
+    startYear: 2025,
+    endYear: 2025,
+    location: "Remote",
+    bullets: [
+      "Designed and built the UI and client logic for NIN slip and ID card generation, letting users pay for and print their NIN on the platform, plus merchant and personal account dashboard views.",
+    ],
+    projectIds: ["edata"],
+  },
+  {
+    id: "pacifylabs-intern",
+    track: "pacifylabs",
+    org: "Pacifylabs Technologies Limited",
+    role: "Website Developer Intern (NYSC)",
+    startYear: 2022,
+    endYear: 2023,
+    period: "2022 — 03/2023",
+    location: "Ilorin",
+    bullets: [
+      "Built frontend and backend features for MedCare with mobile-responsive UIs; ran pre-production testing on a startup product, fixed bugs and wrote technical reports.",
+    ],
   },
 ];
 
